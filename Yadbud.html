@@ -18,14 +18,11 @@
     background-image: radial-gradient(circle at top, #1a2a42 0%, #0a0f1a 100%);
     min-height: 100vh;
   }
-  .music-player { display: flex; justify-content: center; margin-top: 15px; }
-  .music-player audio { width: 80%; max-width: 400px; height: 40px; border-radius: 20px; opacity: 0.8; }
   .hero { text-align: center; padding: 50px 20px 20px; }
   .avatar {
     width: 140px; height: 140px; border-radius: 50%;
     border: 3px solid var(--gold); margin: 0 auto 20px;
     background-color: #1e293b;
-    /* آدرس عکس اصلی (Ax) */
     background-image: url('https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Ax');
     background-size: cover; background-position: center;
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
@@ -33,7 +30,22 @@
   .hero h1 { font-size: 2rem; color: var(--gold); margin-bottom: 10px; }
   .hero p { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
   .divider { width: 60px; height: 2px; background: var(--gold); margin: 20px auto; }
-  .poem { text-align: center; padding: 20px; font-style: italic; color: #cbd5e1; font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; }
+  
+  /* استایل بخش ویدیو */
+  .video-section {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+  .video-section video {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 2px solid #1e293b;
+  }
+
+  .poem { text-align: center; padding: 20px; font-style: italic; color: #cbd5e1; font-size: 1.1rem; max-width: 700px; margin: 20px auto 30px; }
   .candle-section { text-align: center; padding: 30px 20px; background: rgba(20, 30, 48, 0.6); margin: 20px auto; max-width: 800px; border-radius: 16px; border: 1px solid #1e293b; }
   .candle-container { display: flex; justify-content: center; align-items: flex-end; gap: 8px; flex-wrap: wrap; min-height: 80px; margin-bottom: 20px; }
   .candle { width: 12px; height: 40px; background: linear-gradient(to bottom, #fef08a, #d4af37); border-radius: 4px 4px 2px 2px; position: relative; animation: flicker 1.5s infinite alternate; }
@@ -64,14 +76,16 @@
   <h1>عزیز سفرکرده</h1>
   <p>روحت شاد و یادت همیشه در دل‌های ما زنده باد</p>
   <div class="divider"></div>
-  
-  <!-- آدرس آهنگ (Music.m4a) -->
-  <div class="music-player">
-    <audio controls loop>
-      <source src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Music.m4a" type="audio/mp4">
-      مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
-    </audio>
-  </div>
+</div>
+
+<!-- بخش ویدیو با موزیک -->
+<div class="video-section">
+  <video id="memorialVideo" controls playsinline poster="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Ax">
+    <source src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/video.mp4" type="video/mp4">
+    <!-- موزیک که به صورت مخفی همراه ویدیو پخش میشه -->
+    <source src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Music.m4a" type="audio/mp4">
+    مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+  </video>
 </div>
 
 <div class="poem">
@@ -86,7 +100,6 @@
 </div>
 
 <div class="gallery">
-  <!-- آدرس عکس‌های گالری (Img1, Img2) -->
   <img src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Img1.jpeg" alt="خاطره ۱">
   <img src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Img2.jpeg" alt="خاطره ۲">
 </div>
@@ -106,6 +119,7 @@
 </div>
 
 <script>
+  // --- بخش شمع‌ها ---
   let candleCount = parseInt(localStorage.getItem('candles') || '0');
   const candleContainer = document.getElementById('candleContainer');
   function renderCandles() {
@@ -125,6 +139,8 @@
     }
   }
   function lightCandle() { candleCount++; localStorage.setItem('candles', candleCount); renderCandles(); }
+
+  // --- بخش یادگاری‌ها ---
   let memories = JSON.parse(localStorage.getItem('memories') || '[]');
   const memoryList = document.getElementById('memoryList');
   function renderMemories() {
