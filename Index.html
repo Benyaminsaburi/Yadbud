@@ -23,7 +23,8 @@
     width: 140px; height: 140px; border-radius: 50%;
     border: 3px solid var(--gold); margin: 0 auto 20px;
     background-color: #1e293b;
-    background-image: url('https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Ax');
+    /* عکس پروفایل با پسوند jpg */
+    background-image: url('https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Ax.jpg');
     background-size: cover; background-position: center;
     box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
   }
@@ -31,16 +32,11 @@
   .hero p { color: var(--muted); font-size: 1rem; max-width: 600px; margin: 0 auto; }
   .divider { width: 60px; height: 2px; background: var(--gold); margin: 20px auto; }
   
-  /* استایل بخش ویدیو */
   .video-section {
-    max-width: 800px;
-    margin: 20px auto;
-    padding: 0 20px;
-    text-align: center;
+    max-width: 800px; margin: 20px auto; padding: 0 20px; text-align: center;
   }
   .video-section video {
-    width: 100%;
-    border-radius: 16px;
+    width: 100%; border-radius: 16px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     border: 2px solid #1e293b;
   }
@@ -78,11 +74,10 @@
   <div class="divider"></div>
 </div>
 
-<!-- بخش ویدیو با موزیک -->
 <div class="video-section">
-  <video id="memorialVideo" controls playsinline poster="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Ax">
-    <source src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/video.mp4" type="video/mp4">
-    <!-- موزیک که به صورت مخفی همراه ویدیو پخش میشه -->
+  <!-- ویدیو و موزیک -->
+  <video id="memorialVideo" controls playsinline poster="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Ax.jpg">
+    <source src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Video.mp4" type="video/mp4">
     <source src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Music.m4a" type="audio/mp4">
     مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
   </video>
@@ -100,8 +95,8 @@
 </div>
 
 <div class="gallery">
-  <img src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Img1.jpeg" alt="خاطره ۱">
-  <img src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Img2.jpeg" alt="خاطره ۲">
+  <img src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Img1.jpg" alt="خاطره ۱">
+  <img src="https://raw.githubusercontent.com/Benyaminsaburi/Yadbud/main/Img2.jpg" alt="خاطره ۲">
 </div>
 
 <div class="guestbook">
@@ -119,7 +114,6 @@
 </div>
 
 <script>
-  // --- بخش شمع‌ها ---
   let candleCount = parseInt(localStorage.getItem('candles') || '0');
   const candleContainer = document.getElementById('candleContainer');
   function renderCandles() {
@@ -139,8 +133,6 @@
     }
   }
   function lightCandle() { candleCount++; localStorage.setItem('candles', candleCount); renderCandles(); }
-
-  // --- بخش یادگاری‌ها ---
   let memories = JSON.parse(localStorage.getItem('memories') || '[]');
   const memoryList = document.getElementById('memoryList');
   function renderMemories() {
